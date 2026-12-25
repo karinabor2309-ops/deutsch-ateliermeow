@@ -898,32 +898,9 @@
     applySavedSymbols();
     updateHomeSummary();
   </script>
+<link rel="manifest" href="./manifest.json">
 <script>
-(function() {
-  const iconSvg = `<svg xmlns="http://w3.org" viewBox="0 0 512 512"><rect width="512" height="512" rx="115" fill="#fdf2f6"/><circle cx="256" cy="256" r="215" fill="none" stroke="#f5c6d6" stroke-width="10" stroke-dasharray="16 14"/><text x="256" y="315" font-size="220" text-anchor="middle">🎀</text></svg>`;
-  const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
-
-  const linkIcon = document.createElement('link');
-  linkIcon.rel = 'apple-touch-icon';
-  linkIcon.href = iconUrl;
-  document.head.appendChild(linkIcon);
-
-  const manifest = {
-    name: "Deutsch Lern-Atelier",
-    short_name: "Deutsch ✨",
-    start_url: location.href,
-    display: "standalone",
-    background_color: "#fdf2f6",
-    theme_color: "#fdf2f6",
-    icons: [{ src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }]
-  };
-
-  const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-  const linkMan = document.createElement('link');
-  linkMan.rel = 'manifest';
-  linkMan.href = URL.createObjectURL(blob);
-  document.head.appendChild(linkMan);
-})();
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js'); }
 </script>
 </body>
 </html>
